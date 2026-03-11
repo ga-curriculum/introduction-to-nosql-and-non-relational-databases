@@ -1,0 +1,373 @@
+// =============================================================
+// Seed Data: E-Commerce Product Catalog
+// Module 5 — Introduction to NoSQL and Non-Relational Databases
+// Database Management with AI Integration | General Assembly
+// =============================================================
+// Instructions: Run this file in mongosh to populate your database
+//   use ecommerce_db
+//   load("data/seed_products.json")
+// =============================================================
+
+db.products.drop();
+
+db.products.insertMany([
+
+  // ── Electronics (5 documents) ─────────────────────────────────────────────
+  // Each has a nested `specs` object and a `tags` array.
+  // Schema varies: some have `color`, some have `warranty_years`, etc.
+  {
+    _id: "prod_001",
+    name: "Laptop Pro 16",
+    category: "Electronics",
+    price: 1299.99,
+    in_stock: true,
+    created_at: "2024-09-15T08:00:00Z",
+    specs: {
+      ram: "16GB",
+      storage: "512GB SSD",
+      cpu: "Apple M3",
+      display: "16-inch Retina",
+      battery_hours: 18
+    },
+    tags: ["laptop", "apple", "professional", "m3"],
+    color: "Space Gray",
+    warranty_years: 1,
+    reviews: [
+      { user: "alice",   score: 5, text: "Excellent performance, no thermal throttling." },
+      { user: "bob",     score: 4, text: "Great machine but expensive." },
+      { user: "carlos",  score: 5, text: "Best laptop I have owned." }
+    ]
+  },
+
+  {
+    _id: "prod_002",
+    name: "Smartphone Ultra X",
+    category: "Electronics",
+    price: 999.00,
+    in_stock: true,
+    created_at: "2024-10-01T09:30:00Z",
+    specs: {
+      ram: "12GB",
+      storage: "256GB",
+      cpu: "Snapdragon 8 Gen 3",
+      display: "6.7-inch AMOLED",
+      battery_mah: 5000,
+      camera_mp: 200
+    },
+    tags: ["smartphone", "android", "5g"],
+    color: "Midnight Black",
+    warranty_years: 1
+  },
+
+  {
+    _id: "prod_003",
+    name: "Wireless Noise-Cancelling Headphones",
+    category: "Electronics",
+    price: 349.99,
+    in_stock: true,
+    created_at: "2024-08-20T11:00:00Z",
+    specs: {
+      driver_size: "40mm",
+      battery_hours: 30,
+      connectivity: "Bluetooth 5.3",
+      anc: true,
+      weight_g: 250
+    },
+    tags: ["headphones", "wireless", "anc", "audio"],
+    color: "Platinum Silver"
+  },
+
+  {
+    _id: "prod_004",
+    name: "4K USB-C Monitor 27\"",
+    category: "Electronics",
+    price: 449.00,
+    in_stock: false,
+    created_at: "2024-07-05T14:00:00Z",
+    specs: {
+      resolution: "3840x2160",
+      refresh_rate_hz: 144,
+      panel: "IPS",
+      ports: ["USB-C", "HDMI 2.1", "DisplayPort 1.4"],
+      hdr: "HDR600"
+    },
+    tags: ["monitor", "4k", "usb-c", "hdr"],
+    warranty_years: 3
+  },
+
+  {
+    _id: "prod_005",
+    name: "Mechanical Keyboard TKL",
+    category: "Electronics",
+    price: 129.99,
+    in_stock: true,
+    created_at: "2024-11-10T10:00:00Z",
+    specs: {
+      switch_type: "Cherry MX Brown",
+      backlight: "RGB",
+      connectivity: "USB-C wired",
+      layout: "TKL (80%)"
+    },
+    tags: ["keyboard", "mechanical", "rgb", "tkl"],
+    color: "Black",
+    certifications: ["CE", "FCC", "RoHS"]
+  },
+
+  // ── Books (4 documents) ────────────────────────────────────────────────────
+  // Books have `author`, `isbn`, `pages`, `genre` — NO `specs`, NO `tags` array
+  {
+    _id: "prod_006",
+    name: "Designing Data-Intensive Applications",
+    category: "Books",
+    price: 49.99,
+    in_stock: true,
+    created_at: "2024-03-01T00:00:00Z",
+    author: "Martin Kleppmann",
+    isbn: "978-1491903100",
+    pages: 611,
+    genre: "Technology",
+    publisher: "O'Reilly Media",
+    edition: 1,
+    format: "Paperback"
+  },
+
+  {
+    _id: "prod_007",
+    name: "The Pragmatic Programmer",
+    category: "Books",
+    price: 39.99,
+    in_stock: true,
+    created_at: "2024-03-01T00:00:00Z",
+    author: "David Thomas & Andrew Hunt",
+    isbn: "978-0135957059",
+    pages: 352,
+    genre: "Technology",
+    publisher: "Addison-Wesley",
+    edition: 20,
+    format: "Paperback"
+  },
+
+  {
+    _id: "prod_008",
+    name: "Clean Code",
+    category: "Books",
+    price: 34.99,
+    in_stock: false,
+    created_at: "2024-04-15T00:00:00Z",
+    author: "Robert C. Martin",
+    isbn: "978-0132350884",
+    pages: 431,
+    genre: "Technology",
+    publisher: "Prentice Hall",
+    format: "Hardcover"
+  },
+
+  {
+    _id: "prod_009",
+    name: "Atomic Habits",
+    category: "Books",
+    price: 18.99,
+    in_stock: true,
+    created_at: "2024-05-22T00:00:00Z",
+    author: "James Clear",
+    isbn: "978-0735211292",
+    pages: 320,
+    genre: "Self-Help",
+    publisher: "Avery",
+    format: "Paperback",
+    language: "English"
+  },
+
+  // ── Clothing (4 documents) ─────────────────────────────────────────────────
+  // Clothing has `sizes` array, `colors` array, `material` — NO isbn, NO specs
+  {
+    _id: "prod_010",
+    name: "Classic Fit Oxford Shirt",
+    category: "Clothing",
+    price: 59.99,
+    in_stock: true,
+    created_at: "2024-06-01T00:00:00Z",
+    sizes: ["XS", "S", "M", "L", "XL", "XXL"],
+    colors: ["White", "Light Blue", "Navy"],
+    material: "100% Cotton",
+    gender: "Men",
+    care_instructions: "Machine wash cold, tumble dry low"
+  },
+
+  {
+    _id: "prod_011",
+    name: "Running Leggings Pro",
+    category: "Clothing",
+    price: 79.99,
+    in_stock: true,
+    created_at: "2024-07-10T00:00:00Z",
+    sizes: ["XS", "S", "M", "L", "XL"],
+    colors: ["Black", "Charcoal", "Navy Blue"],
+    material: "87% Polyester, 13% Elastane",
+    gender: "Women",
+    features: ["moisture-wicking", "4-way stretch", "pockets"]
+  },
+
+  {
+    _id: "prod_012",
+    name: "Merino Wool Sweater",
+    category: "Clothing",
+    price: 149.00,
+    in_stock: false,
+    created_at: "2024-09-01T00:00:00Z",
+    sizes: ["S", "M", "L", "XL"],
+    colors: ["Oatmeal", "Forest Green", "Burgundy"],
+    material: "100% Merino Wool",
+    gender: "Unisex",
+    care_instructions: "Hand wash, lay flat to dry",
+    origin: "New Zealand"
+  },
+
+  {
+    _id: "prod_013",
+    name: "Canvas Sneakers Low-Top",
+    category: "Clothing",
+    price: 45.00,
+    in_stock: true,
+    created_at: "2024-08-15T00:00:00Z",
+    sizes: ["6", "7", "8", "9", "10", "11", "12"],
+    colors: ["White", "Black", "Red", "Navy"],
+    material: "Canvas upper, rubber sole",
+    gender: "Unisex",
+    style: "Casual"
+  },
+
+  // ── Home & Garden (3 documents) ────────────────────────────────────────────
+  // Home & Garden has `dimensions` object and `weight_kg` — completely different structure
+  {
+    _id: "prod_014",
+    name: "Standing Desk Electric 160cm",
+    category: "Home & Garden",
+    price: 599.00,
+    in_stock: true,
+    created_at: "2024-05-01T00:00:00Z",
+    dimensions: {
+      width_cm: 160,
+      depth_cm: 75,
+      min_height_cm: 73,
+      max_height_cm: 123
+    },
+    weight_kg: 42.5,
+    material: "Bamboo top, steel frame",
+    color: "Natural Bamboo",
+    assembly_required: true,
+    motor: "Dual motor, memory settings"
+  },
+
+  {
+    _id: "prod_015",
+    name: "Cast Iron Dutch Oven 5.5qt",
+    category: "Home & Garden",
+    price: 99.99,
+    in_stock: true,
+    created_at: "2024-04-10T00:00:00Z",
+    dimensions: {
+      diameter_cm: 27,
+      height_cm: 14
+    },
+    weight_kg: 4.8,
+    material: "Enameled cast iron",
+    color: "Flame Orange",
+    dishwasher_safe: false,
+    oven_safe_temp_c: 260
+  },
+
+  {
+    _id: "prod_016",
+    name: "LED Grow Light Full Spectrum 120W",
+    category: "Home & Garden",
+    price: 69.99,
+    in_stock: true,
+    created_at: "2024-10-15T00:00:00Z",
+    dimensions: {
+      width_cm: 55,
+      height_cm: 35
+    },
+    weight_kg: 1.2,
+    wattage: 120,
+    coverage_sqft: 16,
+    spectrum: "Full spectrum 380–780nm",
+    dimmable: true,
+    timer_included: true
+  },
+
+  // ── Unusual / Edge-case documents ─────────────────────────────────────────
+  // prod_017: extra fields — certifications array, warranty_years, refurbished flag
+  {
+    _id: "prod_017",
+    name: "Refurbished Enterprise Server 2U",
+    category: "Electronics",
+    price: 1899.00,
+    in_stock: true,
+    created_at: "2024-02-28T07:00:00Z",
+    specs: {
+      ram: "128GB",
+      storage: "4TB SSD RAID",
+      cpu: "Intel Xeon Silver 4314",
+      cores: 16,
+      rack_units: 2
+    },
+    tags: ["server", "enterprise", "rack", "refurbished"],
+    certifications: ["FCC", "CE", "UL", "Energy Star"],
+    warranty_years: 2,
+    refurbished: true,
+    refurbished_grade: "Grade A — like new cosmetically",
+    original_msrp: 6500.00
+  },
+
+  // prod_018: embedded reviews array (3 reviews) + extra nested metadata
+  {
+    _id: "prod_018",
+    name: "Smart Air Purifier Pro",
+    category: "Home & Garden",
+    price: 249.99,
+    in_stock: true,
+    created_at: "2024-12-01T10:00:00Z",
+    dimensions: {
+      width_cm: 28,
+      height_cm: 56,
+      depth_cm: 28
+    },
+    weight_kg: 6.3,
+    specs: {
+      filter_type: "H13 True HEPA + Activated Carbon",
+      coverage_sqft: 400,
+      noise_db: { min: 24, max: 52 },
+      cadr: { dust: 300, pollen: 320, smoke: 280 }
+    },
+    smart_features: ["WiFi", "App control", "Voice assistant", "Auto mode"],
+    certifications: ["ENERGY STAR", "AHAM Verified", "California Air Resources Board"],
+    reviews: [
+      { user: "diana",   score: 5, text: "Runs quietly on auto mode overnight." },
+      { user: "ethan",   score: 4, text: "Good app, filter replacement alerts are useful." },
+      { user: "fatima",  score: 5, text: "Air quality sensor is very accurate." }
+    ]
+  },
+
+  // prod_019: Clothing with unique fields not seen in other clothing docs
+  {
+    _id: "prod_019",
+    name: "Waterproof Hiking Jacket",
+    category: "Clothing",
+    price: 229.00,
+    in_stock: true,
+    created_at: "2024-11-20T00:00:00Z",
+    sizes: ["S", "M", "L", "XL", "XXL"],
+    colors: ["Alpine Green", "Slate Gray"],
+    material: "3-layer GORE-TEX",
+    gender: "Unisex",
+    waterproof_rating: "20,000mm",
+    breathability_rating: "20,000g/m²/24h",
+    packable: true,
+    weight_g: 485,
+    certifications: ["bluesign", "Fair Trade Certified"]
+  }
+
+]);
+
+print("Seeded " + db.products.countDocuments() + " products into ecommerce_db.products");
