@@ -407,6 +407,70 @@ The challenge of polyglot persistence is operational complexity: each system has
 
 ---
 
+---
+
+## AI Integration: NoSQL Databases in AI Pipelines
+
+![AI Integration](https://img.shields.io/badge/AI_Integration-Enabled-E3B341?style=for-the-badge&logo=anthropic&logoColor=white)
+
+The four NoSQL data models you studied in this module map directly onto the four most common data storage problems in AI systems. Understanding which model fits which AI use case is one of the most practical decisions a data engineer makes when designing an AI-powered platform.
+
+### Document Stores for AI Training Data and Model Outputs
+
+AI models train on examples — and examples rarely have a fixed schema. A sentiment analysis model trains on customer reviews, which have a star rating, a text body, and sometimes a title, sometimes a photo, sometimes a verified-purchase flag. A content moderation model trains on social posts, which have text, sometimes images, sometimes location tags. This schema variability is exactly the problem document stores solve.
+
+```javascript
+// Training example for a sentiment model — stored in MongoDB
+// Schema varies by review type: no rigid column structure needed
+{
+  "_id": "review_00423",
+  "source": "product_reviews",
+  "text": "Battery life is excellent but the screen scratches easily.",
+  "label": "mixed",           // human-annotated label for supervised training
+  "confidence": 0.87,         // annotator confidence score
+  "metadata": {
+    "product_id": "PROD-042",
+    "reviewer_tier": "verified",
+    "annotation_date": "2025-03-01"
+  },
+  "model_predictions": [      // predictions from previous model versions
+    { "model": "sentiment_v1", "label": "positive", "score": 0.61 },
+    { "model": "sentiment_v2", "label": "mixed",    "score": 0.87 }
+  ]
+}
+```
+
+Storing model predictions alongside the source document and the human label lets you query for cases where the model disagreed with the annotator — the most valuable examples for retraining.
+
+### Key-Value Stores for Model Caching and Feature Serving
+
+The most common performance bottleneck in AI systems is not the model itself — it is the data retrieval before inference. A recommendation model that needs a user's purchase history, browsing behaviour, and demographic features to make one prediction may hit the database dozens of times per second. Redis solves this with a pattern called a **feature store cache**:
+
+```
+// User feature vector — precomputed and cached, refreshed hourly
+SET features:user:12345  '{"total_orders": 14, "avg_order_value": 87.50,
+                           "preferred_category": "Electronics",
+                           "days_since_last_order": 3}'  EX 3600
+
+// At inference time: one Redis GET instead of three SQL JOINs
+GET features:user:12345
+```
+
+The TTL (3600 seconds = 1 hour) controls feature freshness. A model making real-time product recommendations can tolerate features that are one hour old. A model detecting fraudulent transactions in the next 30 seconds cannot — it needs features with a 60-second TTL or no cache at all.
+
+### Choosing the Right Model for AI Data
+
+| AI use case | Best data model | Why |
+|---|---|---|
+| Training dataset storage | Document (MongoDB) | Variable schema per example type |
+| Feature cache for inference | Key-Value (Redis) | Sub-millisecond reads, TTL control |
+| User activity stream for ML | Columnar (Cassandra) | High write throughput, time-ordered |
+| Knowledge graph for RAG | Graph (Neo4j) | Relationship traversal for context retrieval |
+
+> 🧠 **Key insight:** Polyglot persistence — using multiple database types together — is not just a production architecture pattern. It is the standard architecture for AI systems. The PostgreSQL you know handles transactions, MongoDB handles training data, Redis serves features, and each plays to its strengths. The data engineer's job is to know which tool belongs where.
+
+---
+
 ## Wrap-Up Reflection
 
 1. **Apply to a new scenario:** A social platform stores user profiles, posts, comments, and friendship connections. Describe which database type(s) you would use for each data type and why. Would you use a single database or multiple? What are the operational trade-offs of that choice?
