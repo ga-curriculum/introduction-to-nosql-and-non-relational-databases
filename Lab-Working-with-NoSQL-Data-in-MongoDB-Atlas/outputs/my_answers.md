@@ -207,9 +207,21 @@ _The MongoDB aggregation in Task 8 (group by category, average price) required a
 
 ## AI Reflection
 
-**Prompt:** What is schema-on-read vs schema-on-write in database systems, and what are the practical trade-offs of each approach?
+Use an AI assistant of your choice and ask:
 
-**Your response:**
+> *"Explain what a vector database is and how it differs from a document store like MongoDB. When would you use each one? Give me a concrete example of a production AI system that uses each."*
+
+**Summarize the AI's response in your own words (3–5 sentences):**
+
+> Your summary:
+
+**Did the AI's explanation of RAG (Retrieval-Augmented Generation) match what you read in the module? What would you add or correct?**
+
+> Your answer:
+
+**Did anything in the AI response surprise you or challenge what you assumed?**
+
+> Your answer:
 
 ---
 

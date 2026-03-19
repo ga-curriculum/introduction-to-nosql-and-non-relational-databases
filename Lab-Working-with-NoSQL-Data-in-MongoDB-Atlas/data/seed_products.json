@@ -8,6 +8,8 @@
 //   load("data/seed_products.json")
 // =============================================================
 
+use('ecommerce_db');
+
 db.products.drop();
 
 db.products.insertMany([
