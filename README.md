@@ -1,11 +1,11 @@
 # Module 5: Introduction to NoSQL and Non-Relational Databases
 
-**Session Time:** 120 minutes
-
 ![Module](https://img.shields.io/badge/Module_5-Introduction_to_NoSQL-58A6FF?style=for-the-badge)
 ![Duration](https://img.shields.io/badge/Duration-120_min-3FB950?style=for-the-badge)
 ![Tools](https://img.shields.io/badge/Tools-MongoDB_Atlas-F78166?style=for-the-badge&logo=mongodb&logoColor=white)
 ![Level](https://img.shields.io/badge/Level-Intermediate-BC8CFF?style=for-the-badge)
+
+**Session Time:** 120 minutes
 
 ---
 
