@@ -470,6 +470,20 @@ The TTL (3600 seconds = 1 hour) controls feature freshness. A model making real-
 > 🧠 **Key insight:** Polyglot persistence — using multiple database types together — is not just a production architecture pattern. It is the standard architecture for AI systems. The PostgreSQL you know handles transactions, MongoDB handles training data, Redis serves features, and each plays to its strengths. The data engineer's job is to know which tool belongs where.
 
 ---
+### 🧪 Lab Preview: Working with NoSQL Data in MongoDB Atlas
+
+In the companion lab for this module, you will:
+
+1. **Connect** to a MongoDB Atlas cluster and import a product catalog into a collection
+2. **Perform** CRUD operations — insert, find, update, and delete documents using mongosh
+3. **Build** aggregation pipeline queries to group products by category and calculate statistics
+4. **Query** nested fields using dot notation to find products by specific hardware specs
+5. **Create** an index and use `.explain("executionStats")` to measure its impact
+6. **Compare** the MongoDB document model against the normalized SQL equivalent and articulate the trade-offs
+
+The lab is in [`Lab-Working-with-NoSQL-Data-in-MongoDB-Atlas/README.md`](./Lab-Working-with-NoSQL-Data-in-MongoDB-Atlas/README.md).
+
+---
 
 ## Wrap-Up Reflection
 
